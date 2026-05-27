@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: commitment_risk_db
+    environment:
+      POSTGRES_USER: ${DB_USER:-commitment_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-commitment_pass}
+      POSTGRES_DB: ${DB_NAME:-commitment_risk}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-commitment_user} -d ${DB_NAME:-commitment_risk}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
